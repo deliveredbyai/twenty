@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import { registerCommands } from '@/cli/commands/app-command';
 import { ConfigService } from '@/cli/utilities/config/config-service';
-import chalk from 'chalk';
 import { Command, CommanderError } from 'commander';
 import { inspect } from 'util';
 import packageJson from '../../package.json';
+
+// Fix CommonJS compatibility with chalk
+const chalk = require('chalk');
 
 inspect.defaultOptions.depth = 10;
 
