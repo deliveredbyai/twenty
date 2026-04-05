@@ -1,0 +1,561 @@
+---
+title: Metadata API Examples
+description: Practical examples and code samples for Twenty's Metadata API.
+---
+
+## Real-World Examples
+
+### Example 1: Real Estate CRM
+
+Create a custom "Property" object for a real estate CRM:
+
+```bash
+# Create Property object
+curl -X POST "https://your-domain.com/rest/metadata/object" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Property",
+    "labelSingular": "Property",
+    "labelPlural": "Properties",
+    "description": "Real estate properties listings",
+    "icon": "home",
+    "isCustom": true
+  }'
+
+# Add property fields
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "address",
+    "label": "Address",
+    "type": "textarea",
+    "objectId": "obj_property_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "price",
+    "label": "Price",
+    "type": "currency",
+    "objectId": "obj_property_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "propertyType",
+    "label": "Property Type",
+    "type": "select",
+    "objectId": "obj_property_id",
+    "isRequired": true,
+    "options": [
+      {"value": "house", "label": "House"},
+      {"value": "apartment", "label": "Apartment"},
+      {"value": "condo", "label": "Condo"},
+      {"value": "commercial", "label": "Commercial"}
+    ]
+  }'
+```
+
+### Example 2: Project Management Tool
+
+Create a "Task" object with dependencies:
+
+```bash
+# Create Task object
+curl -X POST "https://your-domain.com/rest/metadata/object" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Task",
+    "labelSingular": "Task",
+    "labelPlural": "Tasks",
+    "description": "Project tasks and to-do items",
+    "icon": "check-square",
+    "isCustom": true
+  }'
+
+# Add task fields
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "title",
+    "label": "Task Title",
+    "type": "text",
+    "objectId": "obj_task_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "description",
+    "label": "Description",
+    "type": "textarea",
+    "objectId": "obj_task_id",
+    "isRequired": false
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "priority",
+    "label": "Priority",
+    "type": "select",
+    "objectId": "obj_task_id",
+    "isRequired": true,
+    "options": [
+      {"value": "low", "label": "Low"},
+      {"value": "medium", "label": "Medium"},
+      {"value": "high", "label": "High"},
+      {"value": "urgent", "label": "Urgent"}
+    ]
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "dueDate",
+    "label": "Due Date",
+    "type": "datetime",
+    "objectId": "obj_task_id",
+    "isRequired": false
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "isCompleted",
+    "label": "Completed",
+    "type": "boolean",
+    "objectId": "obj_task_id",
+    "isRequired": false,
+    "defaultValue": false
+  }'
+```
+
+### Example 3: Event Management System
+
+Create an "Event" object for event management:
+
+```bash
+# Create Event object
+curl -X POST "https://your-domain.com/rest/metadata/object" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Event",
+    "labelSingular": "Event",
+    "labelPlural": "Events",
+    "description": "Events and conferences",
+    "icon": "calendar",
+    "isCustom": true
+  }'
+
+# Add event fields
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "eventName",
+    "label": "Event Name",
+    "type": "text",
+    "objectId": "obj_event_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "eventDate",
+    "label": "Event Date",
+    "type": "datetime",
+    "objectId": "obj_event_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "location",
+    "label": "Location",
+    "type": "text",
+    "objectId": "obj_event_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "attendeeCount",
+    "label": "Attendee Count",
+    "type": "number",
+    "objectId": "obj_event_id",
+    "isRequired": false,
+    "defaultValue": 0
+  }'
+```
+
+## Code Examples
+
+### Node.js Example
+
+```javascript
+const axios = require('axios');
+
+class MetadataAPI {
+  constructor(apiKey, baseUrl) {
+    this.apiKey = apiKey;
+    this.baseUrl = baseUrl;
+    this.client = axios.create({
+      baseURL: this.baseUrl,
+      headers: {
+        'Authorization': `Bearer ${this.apiKey}`,
+        'Content-Type': 'application/json'
+      }
+    });
+  }
+
+  async createObject(objectData) {
+    try {
+      const response = await this.client.post('/rest/metadata/object', objectData);
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  async createField(fieldData) {
+    try {
+      const response = await this.client.post('/rest/metadata/field', fieldData);
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  async getObject(objectId) {
+    try {
+      const response = await this.client.get(`/rest/metadata/object/${objectId}`);
+      return response.data;
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
+  handleError(error) {
+    if (error.response) {
+      const { code, message, details } = error.response.data.error;
+      return new Error(`${code}: ${message} - ${JSON.stringify(details)}`);
+    }
+    return error;
+  }
+}
+
+// Usage example
+const metadataAPI = new MetadataAPI('your-api-key', 'https://your-domain.com');
+
+async function createProjectObject() {
+  const projectObject = {
+    name: "Project",
+    labelSingular: "Project",
+    labelPlural: "Projects",
+    description: "Customer projects",
+    icon: "briefcase",
+    isCustom: true
+  };
+
+  try {
+    const result = await metadataAPI.createObject(projectObject);
+    console.log('Project object created:', result.data);
+    
+    // Add fields to the project
+    const fields = [
+      {
+        name: "projectName",
+        label: "Project Name",
+        type: "text",
+        objectId: result.data.id,
+        isRequired: true
+      },
+      {
+        name: "status",
+        label: "Status",
+        type: "select",
+        objectId: result.data.id,
+        isRequired: true,
+        options: [
+          { value: "planning", label: "Planning" },
+          { value: "in_progress", label: "In Progress" },
+          { value: "completed", label: "Completed" }
+        ]
+      }
+    ];
+
+    for (const field of fields) {
+      const fieldResult = await metadataAPI.createField(field);
+      console.log('Field created:', fieldResult.data);
+    }
+  } catch (error) {
+    console.error('Error creating project object:', error.message);
+  }
+}
+
+createProjectObject();
+```
+
+### Python Example
+
+```python
+import requests
+import json
+from typing import Dict, Any, Optional
+
+class MetadataAPI:
+    def __init__(self, api_key: str, base_url: str):
+        self.api_key = api_key
+        self.base_url = base_url
+        self.headers = {
+            'Authorization': f'Bearer {api_key}',
+            'Content-Type': 'application/json'
+        }
+
+    def create_object(self, object_data: Dict[str, Any]) -> Dict[str, Any]:
+        response = requests.post(
+            f'{self.base_url}/rest/metadata/object',
+            headers=self.headers,
+            json=object_data
+        )
+        response.raise_for_status()
+        return response.json()
+
+    def create_field(self, field_data: Dict[str, Any]) -> Dict[str, Any]:
+        response = requests.post(
+            f'{self.base_url}/rest/metadata/field',
+            headers=self.headers,
+            json=field_data
+        )
+        response.raise_for_status()
+        return response.json()
+
+    def get_object(self, object_id: str) -> Dict[str, Any]:
+        response = requests.get(
+            f'{self.base_url}/rest/metadata/object/{object_id}',
+            headers=self.headers
+        )
+        response.raise_for_status()
+        return response.json()
+
+# Usage example
+def create_customer_object():
+    api = MetadataAPI('your-api-key', 'https://your-domain.com')
+    
+    customer_object = {
+        "name": "Customer",
+        "labelSingular": "Customer",
+        "labelPlural": "Customers",
+        "description": "Customer information and contacts",
+        "icon": "users",
+        "isCustom": True
+    }
+    
+    try:
+        # Create object
+        result = api.create_object(customer_object)
+        print(f"Customer object created: {result['data']['id']}")
+        
+        # Add fields
+        fields = [
+            {
+                "name": "firstName",
+                "label": "First Name",
+                "type": "text",
+                "objectId": result['data']['id'],
+                "isRequired": True
+            },
+            {
+                "name": "lastName",
+                "label": "Last Name",
+                "type": "text",
+                "objectId": result['data']['id'],
+                "isRequired": True
+            },
+            {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "objectId": result['data']['id'],
+                "isRequired": True
+            },
+            {
+                "name": "phone",
+                "label": "Phone",
+                "type": "phone",
+                "objectId": result['data']['id'],
+                "isRequired": False
+            }
+        ]
+        
+        for field in fields:
+            field_result = api.create_field(field)
+            print(f"Field created: {field_result['data']['name']}")
+            
+    except requests.exceptions.RequestException as error:
+        print(f"Error creating customer object: {error}")
+```
+
+## Advanced Patterns
+
+### Batch Field Creation
+
+```javascript
+async function createFieldsForObject(objectId, fields) {
+  const results = [];
+  
+  for (const field of fields) {
+    try {
+      const result = await metadataAPI.createField({
+        ...field,
+        objectId
+      });
+      results.push(result.data);
+      
+      // Add small delay to respect rate limits
+      await new Promise(resolve => setTimeout(resolve, 100));
+    } catch (error) {
+      console.error(`Error creating field ${field.name}:`, error.message);
+    }
+  }
+  
+  return results;
+}
+
+const projectFields = [
+  {
+    name: "name",
+    label: "Project Name",
+    type: "text",
+    isRequired: true
+  },
+  {
+    name: "description",
+    label: "Description",
+    type: "textarea",
+    isRequired: false
+  },
+  {
+    name: "startDate",
+    label: "Start Date",
+    type: "date",
+    isRequired: true
+  },
+  {
+    name: "endDate",
+    label: "End Date",
+    type: "date",
+    isRequired: false
+  }
+];
+
+// Usage
+const objectId = "obj_project_id";
+const createdFields = await createFieldsForObject(objectId, projectFields);
+console.log(`Created ${createdFields.length} fields`);
+```
+
+### Error Handling Pattern
+
+```javascript
+async function safeMetadataCall(apiCall, maxRetries = 3) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      return await apiCall();
+    } catch (error) {
+      if (error.response?.status === 429) {
+        // Rate limited - wait with exponential backoff
+        const waitTime = Math.pow(2, attempt) * 1000;
+        console.log(`Rate limited. Waiting ${waitTime}ms...`);
+        await new Promise(resolve => setTimeout(resolve, waitTime));
+        continue;
+      }
+      
+      if (error.response?.status >= 500 && attempt < maxRetries) {
+        // Server error - retry
+        console.log(`Server error. Retry ${attempt}/${maxRetries}...`);
+        continue;
+      }
+      
+      // Other errors - don't retry
+      throw error;
+    }
+  }
+}
+
+// Usage
+const result = await safeMetadataCall(() => 
+  metadataAPI.createObject(projectData)
+);
+```
+
+## Testing Your Metadata API Integration
+
+### Unit Testing Example
+
+```javascript
+const { MetadataAPI } = require('./metadata-api');
+
+describe('Metadata API Integration', () => {
+  let api;
+  
+  beforeEach(() => {
+    api = new MetadataAPI('test-api-key', 'https://test-domain.com');
+  });
+
+  test('should create custom object', async () => {
+    const objectData = {
+      name: "TestObject",
+      labelSingular: "Test Object",
+      labelPlural: "Test Objects",
+      isCustom: true
+    };
+
+    const result = await api.createObject(objectData);
+    
+    expect(result.data).toHaveProperty('id');
+    expect(result.data.name).toBe('TestObject');
+    expect(result.data.isCustom).toBe(true);
+  });
+
+  test('should handle validation errors', async () => {
+    const invalidData = {
+      name: "", // Invalid: empty name
+      labelSingular: "Test",
+      isCustom: true
+    };
+
+    await expect(api.createObject(invalidData))
+      .rejects.toThrow('VALIDATION_ERROR');
+  });
+});
+```
+
+---
+
+<Note>
+These examples demonstrate real-world usage patterns. Always adapt them to your specific requirements and test thoroughly in development environments.
+</Note>

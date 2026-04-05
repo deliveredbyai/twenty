@@ -1,0 +1,340 @@
+---
+title: Metadata API
+description: Complete guide to Twenty's Metadata API for dynamic object and field management.
+---
+
+## Overview
+
+The **Metadata API** allows you to programmatically create, read, update, and delete custom objects and fields in your Twenty workspace. This is essential for building dynamic applications that need to adapt their data model at runtime.
+
+## Use Cases
+
+| Scenario | Metadata API Benefit |
+|----------|---------------------|
+| **Dynamic CRM customization** | Create custom objects per client/industry |
+| **Integration platforms** | Automatically create objects for external systems |
+| **Multi-tenant apps** | Generate tenant-specific data models |
+| **Configuration-driven apps** | Define objects from configuration files |
+| **Migration tools** | Programmatically recreate data models |
+
+## API Endpoints
+
+### Base URL
+```
+https://your-domain.com/rest/metadata
+```
+
+### Authentication
+All requests require a valid API key in the Authorization header:
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Object Management
+
+### Create Custom Object
+
+```bash
+POST /rest/metadata/object
+Content-Type: application/json
+
+{
+  "name": "CustomObject",
+  "labelSingular": "Custom Object",
+  "labelPlural": "Custom Objects",
+  "description": "A custom object for specific business needs",
+  "icon": "custom-icon",
+  "isCustom": true
+}
+```
+
+**Response:**
+```json
+{
+  "data": {
+    "id": "obj_123456789",
+    "name": "CustomObject",
+    "labelSingular": "Custom Object",
+    "labelPlural": "Custom Objects",
+    "description": "A custom object for specific business needs",
+    "icon": "custom-icon",
+    "isCustom": true,
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:30:00Z"
+  }
+}
+```
+
+### Get Object Details
+
+```bash
+GET /rest/metadata/object/{objectId}
+```
+
+**Response:**
+```json
+{
+  "data": {
+    "id": "obj_123456789",
+    "name": "CustomObject",
+    "labelSingular": "Custom Object",
+    "labelPlural": "Custom Objects",
+    "description": "A custom object for specific business needs",
+    "icon": "custom-icon",
+    "isCustom": true,
+    "fields": [...],
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:30:00Z"
+  }
+}
+```
+
+### Update Object
+
+```bash
+PUT /rest/metadata/object/{objectId}
+Content-Type: application/json
+
+{
+  "labelSingular": "Updated Custom Object",
+  "description": "Updated description"
+}
+```
+
+### Delete Object
+
+```bash
+DELETE /rest/metadata/object/{objectId}
+```
+
+**Response:**
+```json
+{
+  "data": {
+    "id": "obj_123456789",
+    "deleted": true
+  }
+}
+```
+
+## Field Management
+
+### Create Custom Field
+
+```bash
+POST /rest/metadata/field
+Content-Type: application/json
+
+{
+  "name": "customField",
+  "label": "Custom Field",
+  "description": "A custom field for specific data",
+  "type": "text",
+  "objectId": "obj_123456789",
+  "isRequired": false,
+  "isNullable": true,
+  "defaultValue": null,
+  "options": []
+}
+```
+
+**Supported Field Types:**
+- `text` - Single line text
+- `textarea` - Multi-line text
+- `number` - Numeric values
+- `date` - Date values
+- `datetime` - Date and time
+- `boolean` - True/false values
+- `select` - Single selection from predefined options
+- `multi-select` - Multiple selections from predefined options
+- `email` - Email addresses
+- `phone` - Phone numbers
+- `url` - URL values
+- `currency` - Monetary values
+
+### Update Field
+
+```bash
+PUT /rest/metadata/field/{fieldId}
+Content-Type: application/json
+
+{
+  "label": "Updated Custom Field",
+  "isRequired": true
+}
+```
+
+### Delete Field
+
+```bash
+DELETE /rest/metadata/field/{fieldId}
+```
+
+## Error Handling
+
+### Error Response Format
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable error description",
+    "details": {
+      "field": "additional context"
+    },
+    "timestamp": "2024-01-15T10:30:00Z",
+    "path": "/rest/metadata/object"
+  }
+}
+```
+
+### Common Error Codes
+
+| Error Code | Description | HTTP Status |
+|------------|-------------|-------------|
+| `INVALID_OBJECT_NAME` | Object name is invalid or already exists | 400 |
+| `INVALID_FIELD_TYPE` | Field type is not supported | 400 |
+| `MISSING_REQUIRED_FIELD` | Required field is missing | 400 |
+| `OBJECT_ALREADY_EXISTS` | Object name already exists | 409 |
+| `OBJECT_NOT_FOUND` | Object or field not found | 404 |
+| `INVALID_RELATIONSHIP` | Invalid field relationship | 400 |
+| `VALIDATION_ERROR` | General validation error | 400 |
+| `INTERNAL_ERROR` | Server error | 500 |
+
+## Best Practices
+
+### Object Naming
+- Use **PascalCase** for object names: `CustomerInvoice`
+- Keep names **descriptive but concise**
+- Avoid **reserved keywords** and special characters
+- Use **singular form** for object names
+
+### Field Design
+- Choose **appropriate field types** for your data
+- Set **required fields** judiciously
+- Provide **clear labels** and descriptions
+- Use **default values** where appropriate
+
+### Performance Considerations
+- **Cache invalidation** occurs automatically after metadata changes
+- New objects are **immediately available** in GraphQL schema
+- **Rate limits** apply: 100 requests/minute, 60 records/batch
+- Use **batch operations** for multiple field changes
+
+## Examples
+
+### Complete Object Creation
+
+```bash
+# Create a custom "Project" object
+curl -X POST "https://your-domain.com/rest/metadata/object" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Project",
+    "labelSingular": "Project",
+    "labelPlural": "Projects",
+    "description": "Customer projects and engagements",
+    "icon": "briefcase",
+    "isCustom": true
+  }'
+
+# Add fields to the Project object
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "projectName",
+    "label": "Project Name",
+    "type": "text",
+    "objectId": "obj_project_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "startDate",
+    "label": "Start Date",
+    "type": "date",
+    "objectId": "obj_project_id",
+    "isRequired": true
+  }'
+
+curl -X POST "https://your-domain.com/rest/metadata/field" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "status",
+    "label": "Status",
+    "type": "select",
+    "objectId": "obj_project_id",
+    "isRequired": true,
+    "options": [
+      {"value": "planning", "label": "Planning"},
+      {"value": "in_progress", "label": "In Progress"},
+      {"value": "completed", "label": "Completed"}
+    ]
+  }'
+```
+
+### Integration with GraphQL
+
+After creating objects via Metadata API, they're immediately available in GraphQL:
+
+```graphql
+query {
+  findManyProject {
+    edges {
+      node {
+        id
+        projectName
+        startDate
+        status
+      }
+    }
+  }
+}
+```
+
+## Rate Limits
+
+| Limit | Value |
+|-------|-------|
+| **Requests per minute** | 100 |
+| **Records per batch** | 60 |
+| **Maximum throughput** | ~6,000 records/minute |
+
+## Troubleshooting
+
+### Common Issues
+
+**Issue:** "Object not found" after creation
+**Solution:** Wait a few seconds for GraphQL schema cache to refresh
+
+**Issue:** "Invalid field type" error
+**Solution:** Check supported field types in the documentation
+
+**Issue:** Rate limit exceeded
+**Solution:** Implement exponential backoff and respect rate limits
+
+### Debugging Tips
+
+1. **Check error codes** in response for specific issues
+2. **Verify API key** is valid and has proper permissions
+3. **Use the playground** to test requests before implementation
+4. **Monitor rate limits** in response headers
+
+## Related Documentation
+
+- [GraphQL API](/user-guide/developer-tools/graphql-api)
+- [REST API](/user-guide/developer-tools/rest-api)
+- [Authentication](/user-guide/developer-tools/authentication)
+- [Rate Limiting](/user-guide/developer-tools/rate-limiting)
+
+---
+
+<Note>
+The Metadata API is a powerful tool for dynamic application development. Always test changes in a development environment before applying to production workspaces.
+</Note>
